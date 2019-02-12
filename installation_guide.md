@@ -13,9 +13,9 @@ JDK = 8
 
 ## 2. Create a keystore for HTTPS servers
 
-Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
+CartAGen is built with Maven, a tool that manages dependencies to external libraries.
 
-Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébergée à l'IGN (<https://forge-cogit.ign.fr/nexus/#welcome>) qui est auto-certifiée. Pour contourner les restrictions de sécurité imposées par Maven sur les liens https, on va importer ce certificat dans un "keystore", qu'on utilisera ensuite dans Eclipse.
+But some dependencies of CartAGen (e.g. [GeOxygene](https://github.com/IGNF/geoxygene)) are stored on a maven repository located at IGN France (<https://forge-cogit.ign.fr/nexus/#welcome>), and the repository is auto-certified. In order to bypass the Maven security checks for https repositories, the IGN certificate has to be locally imported in a Java "keystore", which will be used by Maven.
 
 On va créer ce keystore et  y importer le certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
 > C:\Program Files\Java\jre8\bin\keytool
