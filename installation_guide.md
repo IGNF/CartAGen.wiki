@@ -9,7 +9,9 @@ JDK = 8
 
 <hr/>
 
-## keystore pour les serveurs en HTTPS
+## 1. Clone CartAGen on your computer, for instance using Git shell, or [Github Desktop](https://desktop.github.com/)
+
+## 2. Create a keystore for HTTPS servers
 
 Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
 
