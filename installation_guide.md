@@ -17,162 +17,111 @@ CartAGen is built with Maven, a tool that manages dependencies to external libra
 
 But some dependencies of CartAGen (e.g. [GeOxygene](https://github.com/IGNF/geoxygene)) are stored on a maven repository located at IGN France (<https://forge-cogit.ign.fr/nexus/#welcome>), and the repository is auto-certified. In order to bypass the Maven security checks for https repositories, the IGN certificate has to be locally imported in a Java "keystore", which will be used by Maven.
 
-On va créer ce keystore et  y importer le certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
+You have to create the keystore and import the certificate into the keystore using the _keytool_ tool from the JDK. In Linux, keytool is in the PATH, but in Windows, you have to use the full path of the JDK in the command line, e.g.: 
 > C:\Program Files\Java\jre8\bin\keytool
 
-### Création d'un keystore
+### Create a keystore
 
-Télécharger le certificat depuis votre navigateur comme ceci :
+Download the certificate from your web browser:
 
-- Ouvrir votre navigateur et aller sur la page <https://forge-cogit.ign.fr/nexus/#welcome>
+- Open your browser and go to page <https://forge-cogit.ign.fr/nexus/#welcome>
 
-- Dans la barre de navigation, cliquer sur le cadenas
+- In the navigation navigation, click on the small lock icon
 
-- Cliquer sur “More informations”
+- Click on “More informations”
 
-- Cliquer sur “Display certificate”
+- Click on “Display certificate”
 
-- Cliquer sur “détails”
+- Click on “details”
 
-- Cliquer sur “Export”
+- Click on “Export”
 
-- Sauvegarder votre certificat sur votre disque dur. Par exemple: E:\certificat\forge-cogit.crt 
+- Save your certificate on your hard drive. For instance: D:\certificate\forge-cogit.crt 
 
 <img src="images/CertificatJava.png" width=300 />
 
 
-La ligne de commande suivante va importer le certificat d’autorité dans un fichier trust.jks
+The following command line imports the certificate into a file called trust.jks
 
 ```sh
-keytool -v -alias forgecogit -import -file E:\certificat\forge-cogit.crt \
-           -keystore trust.jks
+keytool -v -alias forgecogit -import -file D:\certificate\forge-cogit.crt -keystore trust.jks
 ```
 
-- Saisir un mot de passe, par exemple “leschiensaboient”
+- Choose and type a password, for instace “cartagen” in this guide
 
-- Accepter le certificat
+- Accept the certificate
 
-Il peut se produire une erreur keytool avec certains JDK : 
+Some JDK can cause errors with keytool: 
 ```sh
 erreur keytool : java.util.IllegalFormatConversionException: d != java.lang.String
 ```
-On peut la contourner en ajoutant l'option "-J-Duser.language=en", ce qui donne au final : 
+It can be bypassed by adding the following option in the command line "-J-Duser.language=en": 
 ```sh
 keytool -J-Duser.language=en -v -alias forgecogit -import -file \
-          E:\certificat\forge-cogit.crt -keystore trust.jks
+          D:\certificate\forge-cogit.crt -keystore trust.jks
 ```
 
-### Ajouter plusieurs certificats dans le même keystore
+### Use the file trust.jks in Eclipse/Maven
 
-_(optionnel)_
-
-En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks`. Pour cela : 
-
-- répéter la même opération pour la sauvegarde du certificat depuis le navigateur. 
-
-- créer un keystore temporaire :
-```sh
-keytool -v -alias tmpalias -import -file E:\certificat\autre_certificat.crt \
-           -keystore tmp.jks
-```
-
-- ensuite il faut les fusionner :
-```sh
-keytool -importkeystore -srckeystore tmp.jks -destkeystore trust.jks \
-        -srcalias tmpalias -destalias forgecogit \
-        -srcstorepass **** -deststorepass ****
-```
-
-
-Par exemple cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
-
-### Utilisation du fichier trust.jks dans Eclipse
-
-Dans Window > Preferences > Java > Installed JRE
+In Eclispe, in the menu Window > Preferences > Java > Installed JRE
 
 <img src="images/JavaConfiguration.png" width=500 />
 
-Sélectionner le JDK utilisé par défaut et cliquer sur Edit. Ajouter la ligne suivante dans Default VM arguments en spécifiant bien le répertoire où vous avez créé le fichier trust.jks et en remplaçant leschiensaboient par votre mot de passe.
+Select your current JDK and click on Edit. Add the following line in the Default VM arguments. Be careful to select the good directory that contains the file trust.jks to change the password ("cartagen" here) by the one you chose.
 
 <img src="images/CertificatVariableEnvironnement.png" width=700 />
 
 ```sh
- -Djavax.net.ssl.trustStore=E:\certificat\trust.jks \
-           -Djavax.net.ssl.keyStorePassword=leschiensaboient
+ -Djavax.net.ssl.trustStore=D:\certificate\trust.jks -Djavax.net.ssl.trustStorePassword=cartagen
 ```
 
 <hr/>
 
-## Préférences
+## Preferences
 
 ### Proxy
 
-Si on est derrière un proxy, comme à l'IGN, modifier les paramètres dans Preferences > General > Network Connections :
+If your working behind a proxy, modify the Eclipse parameters in Preferences > General > Network Connections:
 
 <img src="images/proxy3.png" width=500 />
 
--   Active Provider à la valeur "manual"
--   puis on édite les valeurs de "Proxy Entries" pour http et https, avec par exemple pour l'IGN :
-    -   host : proxy.ign.fr
-    -   port : 3128
-    -   ne pas remplir les champs d'authentification
+-   set Active Provider to "manual"
+-   then edit the values of "Proxy Entries" for http and https.
 
 <img src="images/proxy1.png" width=500 />
 
+### Coding style
 
-### Encodage de texte, éditeur et style
-
-Dans Preferences > General > Workspace : 
+In Preferences > General > Workspace: 
 -   Text File encoding -> UTF8
 -   New text file line delimiter -> Unix
 
 <img src="images/encodage.png" width=300 />
 
-Puis dans Preferences > General > Editors > Text Editors, on pourra cocher :
+In Preferences > General > Editors > Text Editors, you can tick:
 -   Insert spaces for tabs
 -   Show line numbers
 
-On pourra importer les préférences de style de code du COGIT, disponibles ici
+Then, you can import the coding style from IGN France that can be found here:
 <https://github.com/IGNF/geoxygene/blob/master/src/main/resources/java_cogit_formatting_conventions_v1.xml>
 
-Cela se fait à Preferences > Java > Code Style > Formatter : Import
+In Preferences > Java > Code Style > Formatter: Import
 
 <img src="images/ConfigEclipseConventionCodage_1.png" width=300 />
 
-Puis on le choisit  comme Active Profile :
+Then select the style as Active Profile :
 
 <img src="images/ConfigEclipseConventionCodage_2.png" width=300 />
 
 <hr />
 
-## Plugins Eclipse
+## Maven parameters if using a Proxy
 
-Pour pouvoir importer directement un projet Git Eclipse, on aura besoin de "SCM connectors". 
-Pour les installer simplement :
--   dans File > Import, aller dans Maven, puis "Check Out Maven Project From SCM"
-
-<img src="images/fileImport.png" width=300 />
-
--   cliquez sur le lien "Find more SCM connectors in the m2e Marketplace"
-
-<img src="images/m2eMarketplace.png" width=300 />
-
--   dans "m2e Team Provider", on sélectionnera m2e-egit
-
-<img src="images/m2e-egit.png" width=300 />
-
-
--   suivre la fin des instructions d'installation (accepter les licences et avertissements de sécurité et redémarrer)
-
-
-
-## Paramètres pour Maven si on est derrière un Proxy
-
-Si vous êtes derrière un proxy, la dernière étape consiste à configurer Maven pour utiliser le proxy. Pour cela, il faut ajouter un fichier settings.xml à la racine de Maven (même niveau que le repository maven). Ce répertoire est situé à l’endroit suivant :
+If you are using a proxy, the last step is to make Maven able to use the proxy. You have to add a settings.xml file at Maven home directory (where your local Maven repository is). This directory is located at:
  - Windows: 	C:\Users\Augusta\.m2\
  - Linux: 	~/.m2/
 
-Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur proxy de IGN :
+Here is a template for your settings.xml that uses the proxy parameters from IGN:
 ```
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -206,18 +155,9 @@ Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur
 
 <hr />
 
-## Import de GeOxygene
+## Import CartAGen in Eclipse
 
-GeOxygene est organisé comme un projet Maven.
-Pour l'importer, on fera File > Import, puis :
--   dans Maven sélectionnez "Check out Maven Projects From SCM", puis "Next"
-
-<img src="images/Import_02.png" width=300 />
-
--   dans "SCM URL", choisir git, puis mettre l'url de Geoxygene : <https://github.com/IGNF/geoxygene.git>
-<img src="images/geoxygenegitEtape3.png" width=300 />
-
--   cliquez sur "Finish"
--   attendre :)
-
-Si au cours de l'installation, une fenêtre demande "Discover and map Eclipse plugins to Maven plugin goal executions", acceptez (faire "Finish"). Eclipse proposera alors d'installer un nouveau plugin, acceptez et suivez la fin de la procédure comme précédemment (accepter les licences et avertissements de sécurité et redémarrer).
+CartAGen is a Java Maven project.
+To import it in Eclipse, go to File > Import, then:
+-   in the Maven folder "Existing Maven Projects", then "Next", then "Finish"
+-   now you have to wait a little :)
