@@ -118,7 +118,7 @@ Then select the style as Active Profile :
 ## Maven parameters if using a Proxy
 
 If you are using a proxy, the last step is to make Maven able to use the proxy. You have to add a settings.xml file at Maven home directory (where your local Maven repository is). This directory is located at:
- - Windows: 	C:\Users\Augusta\.m2\
+ - Windows: 	C:\Users\username\.m2\
  - Linux: 	~/.m2/
 
 Here is a template for your settings.xml that uses the proxy parameters from IGN:
@@ -135,20 +135,11 @@ Here is a template for your settings.xml that uses the proxy parameters from IGN
     <proxies>
         <proxy>
             <active>true</active>
-            <port>3128</port>
-            <host>proxy.ign.fr</host>
+            <port>[proxy port]</port>
+            <host>[proxy address]</host>
             <nonProxyHosts>localhost</nonProxyHosts>
         </proxy>
     </proxies>
-    
-    <profiles>
-        <profile>
-            <id>cogit</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-        </profile>
-    </profiles>
     
 </settings>
 ```
