@@ -15,16 +15,26 @@ JDK = 8
 
 CartAGen is built with Maven, a tool that manages dependencies to external libraries.
 
-But some dependencies of CartAGen (e.g. [GeOxygene](https://github.com/IGNF/geoxygene)) are stored on a maven repository located at IGN France (<https://forge-cogit.ign.fr/nexus/#welcome>), and the repository is auto-certified. In order to bypass the Maven security checks for https repositories, the IGN certificate has to be locally imported in a Java "keystore", which will be used by Maven.
+But some dependencies of CartAGen (e.g. JTS, or GeoTools) are stored on different maven repositories, and the repositories are auto-certified. In order to bypass the Maven security checks for https repositories, the repository certificate has to be locally imported in a Java "keystore", which will be used by Maven.
+
+There are several repositories to certify: 
+* https://repo.maven.apache.org/maven2/
+* https://repo.osgeo.org/repository/release/
+* https://maven.jzy3d.org/snapshots/
+* https://maven.scijava.org/content/repositories/public/
+* https://maven.geo-solutions.it/
+* https://repo1.maven.org/maven2/
+
+The tutorial is written for the osgeo repository, but the operations should be repeated for each of these repositories.
 
 You have to create the keystore and import the certificate into the keystore using the _keytool_ tool from the JDK. In Linux, keytool is in the PATH, but in Windows, you have to use the full path of the JDK in the command line, e.g.: 
 > C:\Program Files\Java\jre8\bin\keytool
 
 ### Create a keystore
 
-Download the certificate from your web browser:
+Download the certificate from your web browser (the operation might slightly differ according to your web browser):
 
-- Open your browser and go to page <https://forge-cogit.ign.fr/nexus/#welcome>
+- Open your browser and go to page <https://repo.osgeo.org/repository/release/>
 
 - In the navigation navigation, click on the small lock icon
 
@@ -36,7 +46,7 @@ Download the certificate from your web browser:
 
 - Click on “Export”
 
-- Save your certificate on your hard drive. For instance: D:\certificate\forge-cogit.crt 
+- Save your certificate on your hard drive. For instance: D:\certificate\osgeo.cert 
 
 <img src="images/CertificatJava.png" width=300 />
 
@@ -44,7 +54,7 @@ Download the certificate from your web browser:
 The following command line imports the certificate into a file called trust.jks
 
 ```sh
-keytool -v -alias forgecogit -import -file D:\certificate\forge-cogit.crt -keystore trust.jks
+keytool -v -alias osgeo -import -file D:\certificate\osgeo.cert -keystore trust.jks
 ```
 
 - Choose and type a password, for instace “cartagen” in this guide
@@ -57,8 +67,8 @@ erreur keytool : java.util.IllegalFormatConversionException: d != java.lang.Stri
 ```
 It can be bypassed by adding the following option in the command line "-J-Duser.language=en": 
 ```sh
-keytool -J-Duser.language=en -v -alias forgecogit -import -file \
-          D:\certificate\forge-cogit.crt -keystore trust.jks
+keytool -J-Duser.language=en -v -alias osgeo -import -file \
+          D:\certificate\osgeo.cert -keystore trust.jks
 ```
 
 ### Use the file trust.jks in Eclipse/Maven
