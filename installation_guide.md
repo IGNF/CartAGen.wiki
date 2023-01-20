@@ -77,6 +77,24 @@ Select your current JDK and click on Edit. Add the following line in the Default
 
 <hr/>
 
+## 3. Create a local repository for the dependencies not located in web repositories
+
+Unfortunately, not all the dependencies required to compile and run CartAGen are available on open repositories like maven central. In particular, GeOxygene, one of the main dependencies of CartAGen is now only provided in the "external_jars" folder at the root of the CartAGen Github project. To make sure maven smoothly uses these dependencies while compiling, they have to be added in a local maven repository. You can find below a tutorial on how to do it.
+
+As you can see, the following lines are included in the pom.xml file at the root of the CartAGen project. It means that in addition to the external repositories used to find the dependencies (maven central, osgeo, etc.), maven will use a folder named local-maven-repo at the root of the project.
+
+```
+<repositories>
+    <repository>
+        <id>local-maven-repo</id>
+        <url>file:///${project.basedir}/local-maven-repo</url>
+    </repository>
+</repositories>
+
+```
+
+But when you clone the project on your computer from Github, this folder does not exist, and does not contain the required dependencies. This is why you will have to add them one by one using maven in command line. 
+
 ## Preferences
 
 ### Proxy
