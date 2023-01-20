@@ -95,6 +95,14 @@ As you can see, the following lines are included in the pom.xml file at the root
 
 But when you clone the project on your computer from Github, this folder does not exist, and does not contain the required dependencies. This is why you will have to add them one by one using maven in command line. 
 
+First, you have to make sure that maven is available as a command line tool. In your PATH environment variable, add {path-where-you-installed-maven}/bin.
+
+Then, open your command line in the root folder of the project, and for each jar file in the "external-jars" folder, run the following command line (here we install the campskeleton-1.0.jar file):
+
+```
+mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\campskeleton-1.0.jar -DgroupId=twak -DartifactId=campskeleton -Dversion=1.0 -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
+```
+
 ## Preferences
 
 ### Proxy
