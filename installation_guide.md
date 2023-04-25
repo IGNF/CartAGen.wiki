@@ -113,6 +113,17 @@ Then, open your command line in the root folder of the project, and for each jar
 mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\campskeleton-1.0.jar -DgroupId=twak -DartifactId=campskeleton -Dversion=1.0 -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
 ```
 
+For the different geoxygene dependencies follow the template below (this command line is for geoxygene-util, but you just have to replace "util" by "semio" to obtain the command line for the geoxygene-semio dependency):
+
+```
+mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\geoxygene-util-1.10-SNAPSHOT.jar -DgroupId=fr.ign.cogit -DartifactId=geoxygene-util  -Dversion=-1.10-SNAPSHOT -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
+```
+For the owlapi dependency, please run the following command line:
+
+```
+mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\owlapi-3.0.0.jar -DgroupId=org.semanticweb -DartifactId=owlapi  -Dversion=-3.0.0 -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
+```
+
 ## Preferences
 
 ### Proxy
