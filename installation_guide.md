@@ -116,7 +116,7 @@ mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={pat
 For the different geoxygene dependencies follow the template below (this command line is for geoxygene-util, but you just have to replace "util" by "semio" to obtain the command line for the geoxygene-semio dependency):
 
 ```
-mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\geoxygene-util-1.10-SNAPSHOT.jar -DgroupId=fr.ign.cogit -DartifactId=geoxygene-util  -Dversion=-1.10-SNAPSHOT -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
+mvn org.apache.maven.plugins:maven-install-plugin:3.1.0:install-file -Dfile={path-to-your-project}\external-jars\geoxygene-util-1.10-SNAPSHOT.jar -DgroupId=fr.ign.cogit -DartifactId=geoxygene-util  -Dversion=1.10-SNAPSHOT -Dpackaging=jar -DlocalRepositoryPath=local-maven-repo
 ```
 For the owlapi dependency, please run the following command line:
 
